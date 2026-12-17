@@ -1,3 +1,4 @@
+import re
 import sys
 
 def get_commit_msg_lines():
@@ -12,6 +13,11 @@ def get_commit_msg_lines():
     # We don't want to work on git's auto-generated messages
     if summary.startswith('squash!') or summary.startswith('fixup!'):
         return None, None
+
+    # Remove any leading Jira issue before further checks
+    # This makes checking for a jira issue impossible, though.
+    if r := re.match(r'[A-Z]{4,}-\d+[-_ ]+(.*)', summary):
+        summary = r.group(1)
 
     description = []
     if len(lines) > 1:

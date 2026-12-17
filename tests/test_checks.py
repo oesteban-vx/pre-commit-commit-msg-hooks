@@ -46,6 +46,21 @@ def test_fixup_commit(check, mocker):
     assert check.main() == 0
 
 
+@pytest.mark.parametrize('check', [
+    check_description_max_length,
+    check_second_line_empty,
+    check_summary_conjunction,
+    check_summary_imperative,
+    check_summary_capitalized,
+    check_summary_max_length,
+    check_summary_min_length,
+    check_summary_punctuation,
+])
+def test_jira_issue_commit(check, mocker):
+    patch_args(check.__name__, mocker, 'good_commit_msg_with_jira')
+    assert check.main() == 0
+
+
 @pytest.mark.parametrize('check,commit_msg,expect_err', [
     (
         check_description_max_length,
@@ -71,6 +86,11 @@ def test_fixup_commit(check, mocker):
     (
         check_summary_capitalized,
         'summary_not_capitalized',
+        [ANY, 'Summary not capitalized.'],
+    ),
+    (
+        check_summary_capitalized,
+        'summary_not_capitalized_with_jira',
         [ANY, 'Summary not capitalized.'],
     ),
     (
