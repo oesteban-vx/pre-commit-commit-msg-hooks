@@ -9,6 +9,7 @@ from pre_commit_commit_msg_hooks import (
     check_summary_max_length,
     check_summary_min_length,
     check_summary_punctuation,
+    common,
 )
 import pytest
 from unittest.mock import ANY
@@ -116,6 +117,16 @@ def test_checks_fail(
     assert check.main() == 1
     captured = capsys.readouterr()
     assert captured.out.splitlines() == expect_err
+
+
+def test_get_msg_lines(mocker):
+    patch_args("dummy", mocker, "good_commit_msg")
+    summary, description = common.get_commit_msg_lines()
+    print(description)
+
+    assert "JIRA" not in summary
+    assert any("This and next line are used" in line for line in description)
+    assert not any("Remove those lines" in line for line in description)
 
 
 def patch_args(test_name, mocker, commit_msg_filename):
