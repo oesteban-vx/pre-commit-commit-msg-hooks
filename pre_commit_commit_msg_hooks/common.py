@@ -20,7 +20,15 @@ def get_commit_msg_lines():
         summary = r.group(1)
 
     description = []
+    others = []
     if len(lines) > 1:
-        description = lines[1:]
+        # Remove contiguous blocks of # or blank lines at the end
+        for line in lines[1:]:
+            if not (len(line.strip()) == 0 or line.startswith("#")):
+                description.extend(others)
+                description.append(line)
+                others = []
+            else:
+                others.append(line)
 
     return summary, description

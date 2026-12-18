@@ -16,4 +16,10 @@ is responsible for line breaks; if you omit them, command line tooling
 will show it as one extremely long unwrapped line.  Fortunately, most
 text editors are capable of automating this.
 
-:q
+# This and next line are used
+This comes after a #-prefixed line, but doesn't have # at the beginning.
+
+# Git usually appends a commit summary, showing the modified files,
+# conflicts, ... Remove those lines
+
+# We remove that so that it doens't count for commit length, or line length.  In fact, this line is too long.
